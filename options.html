@@ -1,0 +1,96 @@
+<head>
+  <meta charset="UTF-8">
+  <title>LinkedIn AI Assistant Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h2>LinkedIn AI</h2>
+    <button class="nav-btn active" data-tab="settings">⚙️ Settings</button>
+    <button class="nav-btn" data-tab="prompts">📝 Prompts</button>
+  </div>
+
+  <div class="main-content">
+    <!-- Settings Tab -->
+    <div id="settings" class="tab-content active">
+      <h1>General Settings</h1>
+      
+      <div class="card">
+        <h3>AI Provider</h3>
+        <div class="form-group">
+          <label for="provider">Select Provider</label>
+          <select id="provider">
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="ollama">Ollama (Local)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="apiKeyGroup">
+          <label for="apiKey">API Key</label>
+          <input type="password" id="apiKey" placeholder="sk-...">
+          <p style="font-size: 12px; color: #666; margin-top: 5px;">
+            🔒 <strong>Security Note:</strong> Your API key is stored <strong>locally</strong> in your browser's secure storage. It is never sent to any third-party server other than the AI provider (OpenAI/Google) directly.
+          </p>
+        </div>
+
+        <div class="form-group hidden" id="baseUrlGroup" style="display:none;">
+          <label for="baseUrl">Base URL</label>
+          <input type="text" id="baseUrl" value="http://localhost:11434" placeholder="http://localhost:11434">
+        </div>
+
+        <div class="form-group">
+          <label for="model">Model Name</label>
+          <input type="text" id="model" value="gpt-4o" placeholder="e.g., gpt-4o, gemini-1.5-pro, llama3">
+        </div>
+
+        <button id="saveSettings" class="primary-btn">Save Configuration</button>
+        <p id="status" class="status-msg"></p>
+      </div>
+    </div>
+
+    <!-- Prompts Tab -->
+    <div id="prompts" class="tab-content">
+      <h1>Manage Prompts</h1>
+      <p class="subtitle">Customize the personas and instructions for your AI replies.</p>
+
+      <!-- AI Generator Section -->
+      <div class="card" style="border: 1px solid #0a66c2; background-color: #f0f7ff;">
+        <h3>✨ AI Prompt Architect</h3>
+        <p style="font-size: 13px; margin-bottom: 15px;">
+          Describe what kind of reply you want (e.g., "A persuasive sales reply using AIDA framework" or "An empathetic response to a layoff post"). The AI will build the perfect system prompt for you.
+        </p>
+        <div class="form-group">
+          <textarea id="aiPromptDescription" rows="2" placeholder="Describe your desired prompt style..."></textarea>
+        </div>
+        <button id="generatePromptBtn" class="primary-btn" style="font-size: 14px; padding: 8px 16px;">Generate Prompt</button>
+        <p id="aiGenStatus" class="status-msg" style="color: #0a66c2;"></p>
+      </div>
+
+      <div class="card">
+        <h3>Add / Edit Prompt</h3>
+        <div class="form-row" style="display: flex; gap: 10px; margin-bottom: 15px;">
+          <div class="form-group" style="flex: 2; margin-bottom: 0;">
+            <input type="text" id="newPromptName" placeholder="Prompt Name (e.g., Sales - AIDA)">
+          </div>
+          <div class="form-group" style="flex: 1; margin-bottom: 0;">
+            <select id="newPromptCategory">
+              <option value="comment">💬 Comment / Reply</option>
+              <option value="post">mj Post / Draft</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="newPromptContent" rows="4" placeholder="System instructions..."></textarea>
+        </div>
+        <button id="addPrompt" class="secondary-btn">Save Prompt</button>
+      </div>
+
+      <div id="promptList" class="prompt-grid">
+        <!-- Prompts loaded here -->
+      </div>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

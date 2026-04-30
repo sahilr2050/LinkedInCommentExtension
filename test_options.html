@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn AI Assistant - Settings (TEST)</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo-area">
+      <h2>LinkedIn AI</h2>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-tab="settings">⚙️ Settings</button>
+      <button class="nav-btn" data-tab="prompts">📝 Prompts</button>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <!-- Settings Tab -->
+    <div id="settings" class="tab-content active">
+      <h2>General Settings</h2>
+      <div class="card">
+        <div class="form-group">
+          <label for="provider">AI Provider</label>
+          <select id="provider">
+            <option value="openai">OpenAI (ChatGPT)</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="ollama">Ollama (Local)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="apiKeyGroup">
+          <label for="apiKey">API Key</label>
+          <input type="password" id="apiKey" placeholder="Enter your API Key">
+          <p class="note">Your key is stored locally in your browser. We never see it.</p>
+        </div>
+
+        <div class="form-group" id="baseUrlGroup" style="display: none;">
+          <label for="baseUrl">Base URL</label>
+          <input type="text" id="baseUrl" value="http://localhost:11434" placeholder="e.g., http://localhost:11434">
+        </div>
+
+        <div class="form-group">
+          <label for="model">Model Name</label>
+          <input type="text" id="model" value="gpt-4o" placeholder="e.g., gpt-4o, gemini-1.5-pro, llama3">
+        </div>
+
+        <button id="saveSettings" class="primary-btn">Save Settings</button>
+        <p id="status" class="status-msg"></p>
+      </div>
+    </div>
+
+    <!-- Prompts Tab -->
+    <div id="prompts" class="tab-content">
+      <h2>Manage Prompts</h2>
+      
+      <!-- AI Prompt Generator -->
+      <div class="card ai-architect">
+        <h3>🤖 AI Prompt Architect</h3>
+        <p class="subtitle">Describe what you want, and I'll write the perfect system prompt for you.</p>
+        <div class="form-group">
+          <textarea id="aiPromptDescription" rows="2" placeholder="E.g., A persuasive sales reply using the PAS framework..."></textarea>
+        </div>
+        <button id="generatePromptBtn" class="accent-btn">✨ Generate Prompt</button>
+        <p id="aiGenStatus" class="status-msg"></p>
+      </div>
+
+      <div class="card">
+        <h3>Add / Edit Prompt</h3>
+        <div class="form-row" style="display: flex; gap: 10px; margin-bottom: 15px;">
+          <div class="form-group" style="flex: 2; margin-bottom: 0;">
+            <input type="text" id="newPromptName" placeholder="Prompt Name (e.g., Sales - AIDA)">
+          </div>
+          <div class="form-group" style="flex: 1; margin-bottom: 0;">
+            <select id="newPromptCategory">
+              <option value="comment">💬 Comment / Reply</option>
+              <option value="post">📃 Post / Draft</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="newPromptContent" rows="4" placeholder="System instructions..."></textarea>
+        </div>
+        <button id="addPrompt" class="secondary-btn">Save Prompt</button>
+      </div>
+
+      <div id="promptList" class="prompt-list">
+        <!-- Prompts will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="test_mocks.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

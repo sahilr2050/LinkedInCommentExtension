@@ -1,0 +1,55 @@
+/* Injected Button Styles */
+.lia-trigger-btn {
+  background-color: #fff;
+  border: 1px solid #0a66c2;
+  color: #0a66c2;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 8px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  transition: background-color 0.2s;
+  z-index: 9999;
+}
+
+.lia-trigger-btn:hover {
+  background-color: #eef3f8;
+}
+
+/* Dropdown Styles */
+.lia-dropdown {
+  position: absolute;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 10000;
+  width: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 5px 0;
+  text-align: left;
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+.lia-dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #333;
+  font-size: 14px;
+  display: block;
+}
+
+.lia-dropdown-item:hover {
+  background-color: #f3f2ef;
+}
+
+.lia-loading {
+    padding: 10px;
+    text-align: center;
+    color: #666;
+    font-style: italic;
+}
